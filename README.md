@@ -1,8 +1,8 @@
-# Windows Server 2025 sous VirtualBox
+# Déploiement de Windows Server 2025 sous VirtualBox : NAT, redirection de port et accès distant RDP
 Mise en place d'un laboratoire Windows Server 2025 Virtualisé, avec accès distant via le bureau à distance (RDP) .
 ## Contexte
 Projet réalisé dans le cadre de ma formation TSSR (Studi).
-Objectif : installer un serveur Windows, le configurer en réseau NAT et l'administration à distance depuis Windows11.
+Objectif : installer un Server Windows, le configurer en réseau NAT et l'administration à distance depuis Windows11.
 ## Environnement 
 | Élément | Détail |
 |---|---|
@@ -42,7 +42,7 @@ Objectif : installer un serveur Windows, le configurer en réseau NAT et l'admin
 - Réseau : NAT et redirection de ports
 - Administration à distance (RDP)
 
-## Difficultés rencontrées
+### Difficultés rencontrées
 
 ## 1. Difficulté de connexion à Windows Server 2025 depuis Windows 11
 
@@ -50,17 +50,17 @@ Au départ, je n'arrivais pas à établir une connexion Bureau à distance (RDP)
 
 ## Problème identifié :
 
-Mauvaise adresse saisie lors de la tentative de connexion.
+- Mauvaise adresse saisie lors de la tentative de connexion.
 
-Configuration réseau VirtualBox en mode NAT, ne permettant pas une connexion directe à la machine virtuelle depuis l'hôte.
+- Configuration réseau VirtualBox en mode NAT, ne permettant pas une connexion directe à la machine virtuelle depuis l'hôte.
 
 ## Solution apportée :
 
-Vérification de l'adresse IP réelle de la machine virtuelle.
+- Vérification de l'adresse IP réelle de la machine virtuelle.
 
-Configuration d'une règle de redirection de port dans VirtualBox.
+- Configuration d'une règle de redirection de port dans VirtualBox.
 
-Utilisation du protocole TCP avec le port hôte 3390 redirigé vers le port invité 3389.
+- Utilisation du protocole TCP avec le port hôte 3390 redirigé vers le port invité 3389.
 
 ## 2. Activation et autorisation du Bureau à distance
 
@@ -68,11 +68,11 @@ La connexion nécessitait également une configuration du service RDP sur Window
 
 ## Solution apportée :
 
-Activation du Bureau à distance.
+- Activation du Bureau à distance.
 
-Autorisation des connexions entrantes dans le pare-feu Windows Defender.
+- Autorisation des connexions entrantes dans le pare-feu Windows Defender.
 
-Vérification du fonctionnement du service Remote Desktop Services (TermService).
+- Vérification du fonctionnement du service Remote Desktop Services (TermService).
 
 ## 3. Vérification de la connectivité réseau
 
@@ -84,19 +84,19 @@ Résultat : TcpTestSucceeded : True
 
 Ce résultat a confirmé que le port de connexion était accessible.
 
-## 4. Difficulté d'authentification
+## 4. Problème d'authentification
 
 Lors de la connexion, Windows proposait automatiquement le compte Microsoft utilisé sur l'ordinateur Windows 11. L'authentification ne fonctionnait donc pas avec le compte attendu.
 
 ## Solution apportée :
 
-Sélection de « Autres choix ».
+- Sélection de « Autres choix ».
 
-Sélection de « Utiliser un autre compte ».
+- Sélection de « Utiliser un autre compte ».
 
-Saisie du compte local administrateur du serveur : .\Administrateur.
+- Saisie du compte local administrateur du serveur : .\Administrateur.
 
-Utilisation du mot de passe défini sur Windows Server 2025.
+- Utilisation du mot de passe défini sur Windows Server 2025.
 
 ## Résultat final
 
